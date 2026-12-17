@@ -35,7 +35,7 @@ import org.slf4j.LoggerFactory;
  * latest start; logged with {@code marker=LOB_FROM_LATEST_RECORD}. A member with no record at all, or whose record matches
  * no rule (HPHC, commercial and the other populations whose rules are still to come), keeps the line of business on the
  * member record (from MMI), logged with {@code marker=LOB_NOT_DERIVED}. TMP members are covered by MA-HMO and MA-PPO; their
- * IPA variant is pending (see {@code tahmoMedicareAdvantage}).
+ * IPA variant is planned (see {@code tahmoMedicareAdvantage}).
  */
 public class LineOfBusinessDeriver {
 
@@ -160,9 +160,12 @@ public class LineOfBusinessDeriver {
      * MA-HMO or MA-PPO for a TAHMO Medicare Advantage record: businessTypeIndicator SH and subsidiary TAHMO, then
      * businessLineKey 0039 or 0099 gives MA-HMO and 0235 gives MA-PPO. Null for any other record or business line key.
      *
-     * <p>PENDING, to build with CRC: check the record's {@code ipa} against the CRC RTU tables. For an IPA member MA-HMO may
-     * become an MA-HMO IPA value and MA-PPO an MA-PPO IPA value; the exact values and how to read the tables are to be
-     * confirmed with CRC. The lookup goes here, applied to the value this method returns.
+     * <p>PLANNED, the IPA variant: for an ACTIVE answer with MA-HMO or MA-PPO, a CRC RTU stored procedure in the ODS is to
+     * be called on the coverage view's connection, with the member id as MMI stores it and the date of service (the first
+     * day of a period). A count above 0 in its OUT parameter gives MA-HMO-IPA or MA-PPO-IPA; a count of 0, a failure or no
+     * answer within 2 seconds keeps the value this method returns, with a warning on a failure. The call belongs in
+     * {@code ResolutionService}, which knows the outcome and the date of service. The procedure's name and the order of
+     * its parameters are still to come.
      */
     private static String tahmoMedicareAdvantage(MemberPlan record) {
         if (!"SH".equals(code(record.businessTypeIndicator())) || !"TAHMO".equals(code(record.subsidiary()))) {

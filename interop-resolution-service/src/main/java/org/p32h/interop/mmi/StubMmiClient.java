@@ -17,7 +17,7 @@ import org.springframework.core.io.ResourceLoader;
 
 /**
  * In-process MMI for local runs and tests. Serves the records in {@code mmi-stub/members.json} with
- * MMI's documented search behaviour: an exact id match, a 9-digit (policy) match returning every member
+ * MMI's documented search behaviour: an exact id match, a 9-character (policy) match returning every member
  * of the family, a legacy-id match, and the second pass that pulls in records linked through
  * legacyMemberId. No member at all is an HTTP 404 with an error-typed message, as the real MMI answers.
  * A few reserved ids simulate faults (see the README).

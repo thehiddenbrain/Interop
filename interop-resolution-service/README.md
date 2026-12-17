@@ -198,7 +198,7 @@ criteria, read against the record (`sourceSysId` is the record's `sourceSystemId
 
 A value from the covering record is logged as `lob derived` with the record's fields and dates, one from the most recent record as `marker=LOB_FROM_LATEST_RECORD`; `marker=LOB_NOT_DERIVED` carries the record counts and, with no covering record, `latestRecord` (none, or matches no rule). When several records cover the date,
 the first one a rule matches gives the value, and `marker=LOB_SEVERAL_ON_DATE` is logged if they disagree. TMP members
-are covered by the MA-HMO and MA-PPO rules; their IPA variant is pending (below).
+are covered by the MA-HMO and MA-PPO rules; their IPA variant is planned (below).
 
 | Profile | Member information service |
 |---|---|
@@ -727,7 +727,7 @@ connection properties never prints them).
   PQA-LITE and PRD URLs follow the PQA naming.
 - The line-of-business values (`SCO`, `MA-HMO`, `MA-PPO`, `D-SNP`, `MA-TOGETHER`, `RI-TOGETHER`, `MA-QHP`) are the names Onyx routes on, and
   the ES Members criteria read the coverage record as `sourceSysId` = `sourceSystemId`, `coverage.subsidiary` = `subsidiary`,
-  `coverage.product` = `productCode`. An SCO record carries `businessTypeIndicator` SH and SCO in its `planCode`; MA-HMO and MA-PPO records carry SH, `subsidiary` TAHMO and the `businessLineKey` (0039 or 0099, 0235). Pending, with CRC: check the record's `ipa` against the CRC RTU tables, where MA-HMO may become an MA-HMO IPA value and MA-PPO an MA-PPO IPA value (the place is marked in `LineOfBusinessDeriver`). TMP members are covered by MA-HMO and MA-PPO (all but the IPA variant). Rules for HPHC and commercial
+  `coverage.product` = `productCode`. An SCO record carries `businessTypeIndicator` SH and SCO in its `planCode`; MA-HMO and MA-PPO records carry SH, `subsidiary` TAHMO and the `businessLineKey` (0039 or 0099, 0235). TMP members are covered by MA-HMO and MA-PPO; their IPA variant is planned: for an `ACTIVE` answer with `MA-HMO` or `MA-PPO`, a CRC RTU stored procedure in the ODS is to be called on the coverage view's connection, with the member id as MMI stores it and the date of service; a count above 0 in its OUT parameter gives `MA-HMO-IPA` or `MA-PPO-IPA`, and a count of 0, a failure or no answer within 2 seconds keeps `MA-HMO` or `MA-PPO` (with a warning on a failure). The procedure's name and the order of its parameters are to come, and the ODS account will need EXECUTE on it (the plan is noted in `LineOfBusinessDeriver`). Rules for HPHC and commercial
   members are to come; until then those members keep MMI's value.
 - Without a date in the request, MMI returns the member's whole coverage history (the request carries no
   `dosStartDate` on purpose). The service uses it to tell who the member is: a member with nothing in the last 24
